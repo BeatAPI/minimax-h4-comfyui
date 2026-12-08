@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="MiniMax H4 / Hailuo 4 ComfyUI Custom Nodes by BeatAPI" width="100%" />
+</p>
+
 # MiniMax H4 / Hailuo 4 ComfyUI Custom Nodes — Zero-VRAM Cloud Inference (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/minimax-h4-comfyui/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/minimax-h4-comfyui/actions/workflows/ci.yml)
@@ -18,11 +22,11 @@ Run **BeatAPI's MiniMax H4 / Hailuo 4 pipeline** (`minimax-h3`) inside ComfyUI w
 
 ```mermaid
 flowchart LR
-  A["ComfyUI Canvas (Local IMAGE Tensors)"] --> B["BeatAPI MiniMax H4 Custom Node"]
+  A["ComfyUI Canvas (Local IMAGE Tensors)"] --> B["BeatAPI MiniMax H4 Custom Nodes"]
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=minimax-h3"| D["POST /v1/videos/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -30,6 +34,9 @@ flowchart LR
 ## Included Node & Parameters (`BeatAPIMiniMaxH4VideoNode`)
 
 Category: **`BeatAPI/MiniMax H4`**
+
+- **`BeatAPIMiniMaxH4VideoNode`** — Generates video on BeatAPI (`POST /v1/videos/tasks`), uploads ComfyUI `IMAGE` tensors via `POST /v1/files`, and returns `video_url` + `task_id`.
+- **`BeatAPIMiniMaxH4VideoSaver`** — Downloads `video_url` directly into ComfyUI's `output/` folder as a local `.mp4` file (zero external packages) and returns `(file_path, bytes_written)`.
 
 | Input / Output | Direction | Type | Description |
 | --- | --- | --- | --- |
@@ -69,6 +76,23 @@ Drag and drop any JSON file from [`workflows/`](workflows/) directly onto your C
 - [`workflows/text-to-video.json`](workflows/text-to-video.json) — Prompt-only video generation outputting `video_url` and `task_id`.
 - [`workflows/image-to-video.json`](workflows/image-to-video.json) — `LoadImage` wired into `first_frame` (uploads automatically to `POST /v1/files`).
 - [`workflows/reference-to-video.json`](workflows/reference-to-video.json) — Subject/character consistency template ready for multi-modal reference URLs.
+
+## Production Prompt & Workflow Cookbook (MiniMax H3 / H4 Watchlist)
+
+Live `minimax-h3` is BeatAPI's **highest-margin high-volume video engine**, starting at **$0.02/sec (480p)** and scaling to native **2K ($0.05/sec)**:
+
+### Recipe 1: Ultra-Low-Cost Social & Ad Variant Scaling
+- Generate 10 distinct 8-second creative hooks at 768p (**$0.24 each / $2.40 total**):
+  > *"Fast-paced tabletop commercial shot of sparkling yuzu tonic pouring over crystal ice cubes in sunlit glassware, crisp fizz and upbeat motion blur."*
+
+### Recipe 2: Native 2K Hero Shots (15s Ceiling)
+- Keep `duration <= 15` when selecting `resolution: "2K"` (**$0.05/sec**, `$0.40` per 8s clip):
+  > *"Aerial twilight orbit around a glass Nordic cabin glowing warmly amidst snow-covered pines, subtle aurora shimmer overhead, 2K sharp micro-detail."*
+
+### Recipe 3: Tiered Model Selection Across the H3 Family
+- `minimax-h3-fast`: fastest turnaround for interactive apps & chatbots.
+- `minimax-h3` / `minimax-h3-normal`: balanced daily production default.
+- `minimax-h3-max`: highest cinematic detail for flagship brand deliverables.
 
 ## Why Use BeatAPI for MiniMax H4?
 
@@ -116,13 +140,13 @@ Drag and drop any JSON file from [`workflows/`](workflows/) directly onto your C
 ## Frequently Asked Questions (FAQ)
 
 ### 1. Is MiniMax H4 / Hailuo 4 officially released yet?
-No. MiniMax (Hailuo AI) has not launched a confirmed public `minimax-h4` API endpoint yet. Rather than shipping fake placeholders, this ComfyUI custom node runs today against BeatAPI’s live **`minimax-h3`** production route and lets you switch on Day 0 via `BEATAPI_MODEL`.
+No. MiniMax (Hailuo AI) has not launched a confirmed public `minimax-h4` API endpoint yet. Rather than shipping fake placeholders, this ComfyUI custom node pack runs today against BeatAPI’s live **`minimax-h3`** production route and lets you switch on Day 0 via `BEATAPI_MODEL`.
 
 ### 2. How much does it cost to run MiniMax H4 via BeatAPI?
 Live MiniMax H3 on BeatAPI: 480p $0.02/s ($0.16/8s) · 768p $0.03/s ($0.24/8s) · 1080p $0.047/s ($0.38/8s) · 2K $0.05/s ($0.40/8s). There is no monthly seat subscription—you only pay for succeeded output seconds.
 
 ### 3. How do I switch models when a new MiniMax H4 model ID launches?
-Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your ComfyUI custom node). Because BeatAPI normalizes `POST /v1/videos/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
+Set `BEATAPI_MODEL=<new-model-id>` (or pass the `model` parameter directly in your ComfyUI custom node pack). Because BeatAPI normalizes `POST /v1/videos/tasks` and `GET /v1/tasks/{task_id}`, your integration keeps working without rewriting request or polling logic.
 
 ### 4. Does this support reference images, videos, audio, and watermark-free output?
 Yes. Live `minimax-h3` accepts up to **9 reference images**, **3 reference videos**, and **3 audio files** (@image1, @video1, @audio1) with resolutions up to **2K** and clean watermark-free MP4 output.

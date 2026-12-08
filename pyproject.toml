@@ -1,7 +1,7 @@
 [project]
 name = "minimax-h4-comfyui"
 description = "MiniMax H4 watchlist integration running today on BeatAPI live MiniMax H3 (4–30s up to 2K, multimodal references, from $0.02/sec)."
-version = "1.0.0"
+version = "1.1.0"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
 

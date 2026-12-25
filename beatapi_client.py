@@ -1,4 +1,4 @@
-"""Zero-dependency BeatAPI gateway client for MiniMax H4 ComfyUI custom nodes."""
+"""Zero-dependency BeatAPI gateway client for MiniMax H3 ComfyUI custom nodes."""
 from __future__ import annotations
 
 import io

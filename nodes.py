@@ -1,4 +1,4 @@
-"""ComfyUI custom nodes for MiniMax H4 via BeatAPI (minimax-h3)."""
+"""ComfyUI custom nodes for MiniMax H3 via BeatAPI."""
 from __future__ import annotations
 
 from typing import Any, Dict, Tuple
@@ -18,9 +18,9 @@ ASPECT_RATIOS = ["16:9","9:16","1:1","4:3","3:4","21:9","adaptive"]
 
 
 class BeatAPIMiniMaxH4VideoNode:
-    """Generate MiniMax H4 video on BeatAPI (text, first/last frame, or multimodal references)."""
+    """Generate MiniMax H3 video on BeatAPI (text, first/last frame, or multimodal references)."""
 
-    CATEGORY = "BeatAPI/MiniMax H4"
+    CATEGORY = "BeatAPI/MiniMax H3"
     RETURN_TYPES = ("STRING", "STRING")
     RETURN_NAMES = ("video_url", "task_id")
     FUNCTION = "generate"
@@ -104,7 +104,7 @@ class BeatAPIMiniMaxH4VideoNode:
 class BeatAPIMiniMaxH4VideoSaver:
     """Download a BeatAPI generated video_url to disk (zero extra dependencies)."""
 
-    CATEGORY = "BeatAPI/MiniMax H4"
+    CATEGORY = "BeatAPI/MiniMax H3"
     RETURN_TYPES = ("STRING", "INT")
     RETURN_NAMES = ("file_path", "bytes_written")
     FUNCTION = "save_video"
@@ -151,6 +151,6 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "BeatAPIMiniMaxH4VideoNode": "BeatAPI MiniMax H4 Video (minimax-h3)",
-    "BeatAPIMiniMaxH4VideoSaver": "BeatAPI MiniMax H4 Save Video (MP4)",
+    "BeatAPIMiniMaxH4VideoNode": "BeatAPI MiniMax H3 Video",
+    "BeatAPIMiniMaxH4VideoSaver": "BeatAPI MiniMax H3 Save Video (MP4)",
 }

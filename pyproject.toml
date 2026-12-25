@@ -1,14 +1,14 @@
 [project]
 name = "minimax-h4-comfyui"
-description = "MiniMax H4 watchlist integration running today on BeatAPI live MiniMax H3 (4–30s up to 2K, multimodal references, from $0.02/sec)."
+description = "MiniMax H4 API preview with ComfyUI nodes. Run MiniMax H3 examples today and keep a baseline for future comparisons."
 version = "1.1.0"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
 
 [project.urls]
 Repository = "https://github.com/BeatAPI/minimax-h4-comfyui"
-Homepage = "https://beatapi.io/minimax-h3-api"
+Homepage = "https://beatapi.io/minimax-h4-api"
 
 [tool.comfy]
 PublisherId = "beatapi"
-DisplayName = "BeatAPI MiniMax H4 Nodes"
+DisplayName = "BeatAPI MiniMax H4 Preview · H3 Nodes"
